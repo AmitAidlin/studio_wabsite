@@ -3,6 +3,13 @@ dist
 .claude
 
 
+# shop: only the photos the owner put in each product's "_web" folder are uploaded (they are shown on the site).
+# The original photos, videos / HEIC and the "edited" folders stay on this computer only.
+shop/*/*
+!shop/*/_web
+!shop/*/_web/*
+shop/~$*
+
 # private documents - never publish
 Projects & Exhibitions/*.pdf
 Projects & Exhibitions/~$*

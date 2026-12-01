@@ -10,9 +10,9 @@
 - טקסט האתר באנגלית (הלקוחות והאתר באנגלית), מחירים ב-₪.
 
 ## מבנה התיקייה
-- שורש הריפו = **האתר הבנוי** ש-GitHub Pages מציג: `index.html`, `assets/`, `products/`, `lovable-uploads/`, `.nojekyll`. לא לערוך ידנית, הקבצים נוצרים מחדש בכל בנייה.
+- שורש הריפו = **האתר הבנוי** ש-GitHub Pages מציג: `index.html`, `assets/`, `lovable-uploads/`, `.nojekyll`. לא לערוך ידנית, הקבצים נוצרים מחדש בכל בנייה.
 - `site-source/` = קוד המקור (Vite + React + TypeScript + Tailwind + shadcn).
-- `shop/` = ניהול החנות: `products.xlsx`, `photos/` (תיקיית התמונות היחידה), `product manage.md` (היסטוריית מכירות).
+- `shop/` = **כל** ניהול החנות: `products.xlsx`, `product manage.md` (היסטוריית מכירות), ותיקייה לכל מוצר (למשל `black espresso/`) שבה: התמונות המקוריות, `edited/` (כל התמונות אחרי עריכה קלה, נוצרות אוטומטית) ו-`_web/` (**התמונות שאני בוחרת להעלאה לאתר**, מעתיקה לשם מתוך `edited/`).
 - `archive/` = קבצים ישנים לעיון בלבד.
 - `.claude/skills/` = `product-manage` (פרסום מוצרים) ו-`sold-products` (מכירות ומלאי).
 
@@ -28,9 +28,17 @@ Node נמצא ב-`C:\Program Files\nodejs` ולפעמים לא ב-PATH. להרי
 - **עמודה G (מלאי) היא רק שלי.** לעולם לא לנחש או לשנות אותה.
 - **תיאורים:** כשעמודה C ריקה, אני כותבת את התיאור (באנגלית, באותו טון של הקיימים), בלי לשאול.
 - לסמן באתר "אזל זמנית" (עמודה I = yes) רק אחרי שאישרתי.
-- התאמת תמונה למוצר לפי השם בעמודה A (עם סיומת או בלי). קובץ `<שם> (edited).jpg` ליד המקור משמש אוטומטית.
+- עמודה A = **שם תיקיית המוצר** ב-`shop/` (למשל `black espresso`). האתר מציג את כל התמונות שבתיקייה `shop/<תיקיית מוצר>/_web/` (לפי סדר שם הקובץ; הראשונה היא הראשית, ואם יש יותר מאחת מוצגות תמונות ממוזערות לבחירה). בלי תמונות ב-`_web` המוצר מדולג ומדווח. לא מעתיקים ולא מוחקים בשבילה תמונות ב-`_web`, היא בוחרת.
+- תמונות גדולות ב-`_web` (מעל 1500px או 700KB) מוקטנות במקום ב-`update-shop` (הן עותקים מ-`edited/`).
+- עריכה קלה אוטומטית לכל התמונות: `node scripts\edit-auto.mjs "<מקור>" "<יעד>.jpg" [--table]` (ניקוי קיר ואור רך), ואחריה גרייד עדין עם `photo-grader` (חשיפה -0.1, צללים +15, היילייטס -25). `--table` מנקה גם את השולחן (כתמים וקו) ומתאים רק למוצרים כהים/טרקוטה/חומים; **לא** למוצרים בצבע שמנת על שולחן לבן, כי אי אפשר להבדיל ביניהם והמוצר ייפגע. תוצאות נשמרות ב-`shop/<תיקייה>/edited/`. לא לדרוס מקורות.
 - לא לכתוב לאקסל כשהוא פתוח (קיים `shop/~$products.xlsx`): לבקש ממני לשמור ולסגור.
 - אין תשלום באתר: העגלה שולחת הזמנה במייל ל-Aidlin427@gmail.com (נושא "New order"). הנתונים נשמרים בדפדפן של הלקוח בלבד.
+
+## כלי עריכת תמונה (skills `photo-toolkit` ו-`photo-grader`)
+- מותקנים Python 3.12 (`%LOCALAPPDATA%\Programs\Python\Python312`) ו-RawTherapee 5.13 (`C:\Program Files\RawTherapee\5.13\rawtherapee-cli.exe`). חבילות ה-Python בסביבה וירטואלית מחוץ ל-OneDrive: `%LOCALAPPDATA%\photo-skills-venv\Scripts\python.exe`.
+- הגרייד (`.claude/skills/photo-grader/scripts/grade.py`) מכוון צבע ואור (חשיפה, צללים, ווייבראנס) ולא מנקה רקע. סדר עבודה: קודם `edit-auto.mjs` (ניקוי קיר), ואחר כך אם צריך גרייד עדין. ב-JPG להיות שמרנית: לא לשרוף לבן.
+- קבצי `config.toml` ו-`grading_params.json` חייבים להישמר ב-UTF-8 **בלי BOM** (ב-PowerShell: `[IO.File]::WriteAllText(path, text, (New-Object Text.UTF8Encoding $false))`).
+- `convert.py` רק "מקשר" קובצי HEIC קטנים. להמרה אמיתית ל-JPG להשתמש ב-`pillow_heif` (`register_heif_opener`).
 
 ## פרויקטים ותערוכות
 - `Projects & Exhibitions/projects.xlsx` (תמונות אופציונליות ב-`Projects & Exhibitions/photos`). עמודות: A סוג (Exhibition/Project/Award), B כותרת, C שנה, D מיקום, E תיאור, F תמונה, G קישור, H **מאושר להעלאה (yes/no)**.
