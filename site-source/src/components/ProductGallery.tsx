@@ -1,38 +1,25 @@
-import { useState } from "react";
+import { Link } from "react-router-dom";
 import { productImageUrl } from "@/data/products";
 
-// Main photo + small thumbnails to switch between the product's photos (thumbnails only when there are 2+).
-const ProductGallery = ({ images, alt }: { images: string[]; alt: string }) => {
-  const [current, setCurrent] = useState(0);
-  const list = images.length ? images : [];
-  if (!list.length) return <div className="w-full aspect-[4/5] bg-gray-100" />;
-
+// Photo area of a product card. Every photo is shown whole (never cropped), whatever its width and height:
+// it is centred in a fixed 4:5 frame. Clicking opens the product page, where the photos are shown large.
+const ProductGallery = ({ images, alt, to }: { images: string[]; alt: string; to: string }) => {
+  if (!images.length) {
+    return (
+      <Link to={to} className="block w-full aspect-[4/5] bg-[#ece9e4] flex items-center justify-center text-sm tracking-widest uppercase text-gray-400">
+        Photo coming soon
+      </Link>
+    );
+  }
   return (
-    <div>
-      <img
-        src={productImageUrl(list[current])}
-        alt={alt}
-        className="w-full aspect-[4/5] object-contain bg-[#ece9e4]"
-        loading="lazy"
-      />
-      {list.length > 1 && (
-        <div className="flex gap-2 p-2 bg-white overflow-x-auto">
-          {list.map((img, i) => (
-            <button
-              key={img}
-              type="button"
-              onClick={() => setCurrent(i)}
-              aria-label={`Photo ${i + 1} of ${list.length}`}
-              className={`shrink-0 w-14 h-14 rounded-sm overflow-hidden border-2 ${
-                i === current ? "border-studio-terracotta" : "border-transparent opacity-70 hover:opacity-100"
-              }`}
-            >
-              <img src={productImageUrl(img)} alt="" className="w-full h-full object-cover" loading="lazy" />
-            </button>
-          ))}
-        </div>
+    <Link to={to} className="relative block w-full aspect-[4/5] bg-[#ece9e4]" aria-label={`${alt} - view photos`}>
+      <img src={productImageUrl(images[0])} alt={alt} className="absolute inset-0 w-full h-full object-contain" loading="lazy" />
+      {images.length > 1 && (
+        <span className="absolute bottom-2 right-2 bg-black/55 text-white text-xs px-2 py-1 rounded-sm">
+          {images.length} photos
+        </span>
       )}
-    </div>
+    </Link>
   );
 };
 

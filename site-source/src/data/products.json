@@ -4,10 +4,8 @@
     "name": "Pair of Espresso Cups – Teal Green",
     "description": "A pair of 3D-printed ceramic espresso cups in a bluish-green clay, with a twisted rope texture and a dark glaze inside. One of a kind.",
     "price": 125,
-    "image": "teal espresso/_web/espresso cup blue.jpg",
-    "images": [
-      "teal espresso/_web/espresso cup blue.jpg"
-    ],
+    "image": "",
+    "images": [],
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -16,15 +14,8 @@
     "name": "Set of six Espresso Cups – Black",
     "description": "A hanging set of handmade espresso cups in dark clay, 3D-printed layer by layer with a twisted rope texture and a smooth black rim. Carried in a woven bamboo holder, ready to hang on the wall or serve. One of a kind.",
     "price": 350,
-    "image": "black espresso/_web/01-espresso cup black, set of 6.jpg",
-    "images": [
-      "black espresso/_web/01-espresso cup black, set of 6.jpg",
-      "black espresso/_web/IMG_3851.jpg",
-      "black espresso/_web/IMG_3852.jpg",
-      "black espresso/_web/IMG_3853.jpg",
-      "black espresso/_web/IMG_3854.jpg",
-      "black espresso/_web/IMG_3855.jpg"
-    ],
+    "image": "",
+    "images": [],
     "oneOfAKind": false,
     "outOfStock": false
   },
@@ -33,19 +24,8 @@
     "name": "Pair of Espresso Cups – Concrete feeling clay",
     "description": "A pair of 3D-printed ceramic espresso cups in a warm grey-brown clay with a twisted rope texture and a white glazed inside.",
     "price": 125,
-    "image": "concrete espresso/_web/01-IMG_3847.jpg",
-    "images": [
-      "concrete espresso/_web/01-IMG_3847.jpg",
-      "concrete espresso/_web/IMG_3815.jpg",
-      "concrete espresso/_web/IMG_3816.jpg",
-      "concrete espresso/_web/IMG_3817.jpg",
-      "concrete espresso/_web/IMG_3818.jpg",
-      "concrete espresso/_web/IMG_3819.jpg",
-      "concrete espresso/_web/IMG_3846.jpg",
-      "concrete espresso/_web/IMG_3848.jpg",
-      "concrete espresso/_web/IMG_3849.jpg",
-      "concrete espresso/_web/IMG_3850.jpg"
-    ],
+    "image": "",
+    "images": [],
     "oneOfAKind": false,
     "outOfStock": false
   },
@@ -54,14 +34,8 @@
     "name": "Chain Bowl – Cream",
     "description": "A 3D-printed ceramic bowl in light cream clay, with a woven rope texture and a band of interlocking ceramic chain links and rings around the middle.",
     "price": 400,
-    "image": "cream chain bowl/_web/01-IMG_3825.jpg",
-    "images": [
-      "cream chain bowl/_web/01-IMG_3825.jpg",
-      "cream chain bowl/_web/IMG_3822.jpg",
-      "cream chain bowl/_web/IMG_3823.jpg",
-      "cream chain bowl/_web/IMG_3824.jpg",
-      "cream chain bowl/_web/IMG_3826.jpg"
-    ],
+    "image": "",
+    "images": [],
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -70,20 +44,8 @@
     "name": "Set of Four Engraved Cups – Grey",
     "description": "A set of four stoneware cups in grey clay, each with a hand-engraved plant motif and a white glazed rim.",
     "price": 280,
-    "image": "crops pottery cups/_web/01-IMG_3813.jpg",
-    "images": [
-      "crops pottery cups/_web/01-IMG_3813.jpg",
-      "crops pottery cups/_web/IMG_2689.jpg",
-      "crops pottery cups/_web/IMG_2690.jpg",
-      "crops pottery cups/_web/IMG_2691.jpg",
-      "crops pottery cups/_web/IMG_3807.jpg",
-      "crops pottery cups/_web/IMG_3808.jpg",
-      "crops pottery cups/_web/IMG_3809.jpg",
-      "crops pottery cups/_web/IMG_3810.jpg",
-      "crops pottery cups/_web/IMG_3811.jpg",
-      "crops pottery cups/_web/IMG_3812.jpg",
-      "crops pottery cups/_web/IMG_3814.jpg"
-    ],
+    "image": "",
+    "images": [],
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -92,10 +54,8 @@
     "name": "Loop Vase – Cream",
     "description": "A 3D-printed ceramic vase in cream clay, built from layered rows of looped ceramic chain that create a lace-like surface.",
     "price": 210,
-    "image": "loop vase/_web/IMG_3834.jpg",
-    "images": [
-      "loop vase/_web/IMG_3834.jpg"
-    ],
+    "image": "",
+    "images": [],
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -104,11 +64,8 @@
     "name": "Chain Vase – Terracotta",
     "description": "A tapered 3D-printed vase in terracotta clay with a twisted rope texture and a band of ceramic chain links and rings at the base.",
     "price": 450,
-    "image": "terracotta chain vase/_web/01-IMG_3821.jpg",
-    "images": [
-      "terracotta chain vase/_web/01-IMG_3821.jpg",
-      "terracotta chain vase/_web/IMG_3820.jpg"
-    ],
+    "image": "",
+    "images": [],
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -117,12 +74,8 @@
     "name": "Hanging Espresso Cup Set – Terracotta",
     "description": "A hanging set of 3D-printed terracotta espresso cups with a twisted rope texture and a glossy glazed inside, held in a woven bamboo carrier.",
     "price": 240,
-    "image": "terracotta espresso/_web/01-IMG_3856.jpg",
-    "images": [
-      "terracotta espresso/_web/01-IMG_3856.jpg",
-      "terracotta espresso/_web/IMG_3857.jpg",
-      "terracotta espresso/_web/IMG_3858.jpg"
-    ],
+    "image": "",
+    "images": [],
     "oneOfAKind": false,
     "outOfStock": false
   },
@@ -131,11 +84,8 @@
     "name": "Knot Sculpture – Terracotta",
     "description": "A 3D-printed terracotta sculpture formed from one continuous looping band that folds into an open knot.",
     "price": 150,
-    "image": "terracotta knot sculpture/_web/01-IMG_3835.jpg",
-    "images": [
-      "terracotta knot sculpture/_web/01-IMG_3835.jpg",
-      "terracotta knot sculpture/_web/IMG_3836.jpg"
-    ],
+    "image": "",
+    "images": [],
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -144,12 +94,8 @@
     "name": "Nested Rings Sculpture – Terracotta",
     "description": "A 3D-printed terracotta sculpture of nested, softly folded rings that stand on their own.",
     "price": 150,
-    "image": "terracotta rings sculpture/_web/01-IMG_3838.jpg",
-    "images": [
-      "terracotta rings sculpture/_web/01-IMG_3838.jpg",
-      "terracotta rings sculpture/_web/IMG_3837.jpg",
-      "terracotta rings sculpture/_web/IMG_3839.jpg"
-    ],
+    "image": "",
+    "images": [],
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -158,15 +104,8 @@
     "name": "Trio of Vases – Terracotta, Cream and Black",
     "description": "Three 3D-printed ceramic vases in terracotta, cream and black clay, with visible printed layer lines. sale with dried flowers .",
     "price": 210,
-    "image": "trio vases/_web/01-IMG_3841.jpg",
-    "images": [
-      "trio vases/_web/01-IMG_3841.jpg",
-      "trio vases/_web/IMG_3840.jpg",
-      "trio vases/_web/IMG_3842.jpg",
-      "trio vases/_web/IMG_3843.jpg",
-      "trio vases/_web/IMG_3844.jpg",
-      "trio vases/_web/IMG_3845.jpg"
-    ],
+    "image": "",
+    "images": [],
     "oneOfAKind": false,
     "outOfStock": false
   },
@@ -175,16 +114,8 @@
     "name": "Woven Cylinder Vases – Cream",
     "description": "A pair of 3D-printed cream ceramic cylinders whose upper half is printed as a woven, wave-like lattice above a smooth base. Sale as a pair or sapatated",
     "price": 450,
-    "image": "woven cylinder vases/_web/01-IMG_3833.jpg",
-    "images": [
-      "woven cylinder vases/_web/01-IMG_3833.jpg",
-      "woven cylinder vases/_web/IMG_3827.jpg",
-      "woven cylinder vases/_web/IMG_3828.jpg",
-      "woven cylinder vases/_web/IMG_3829.jpg",
-      "woven cylinder vases/_web/IMG_3830.jpg",
-      "woven cylinder vases/_web/IMG_3831.jpg",
-      "woven cylinder vases/_web/IMG_3832.jpg"
-    ],
+    "image": "",
+    "images": [],
     "oneOfAKind": true,
     "outOfStock": false
   }

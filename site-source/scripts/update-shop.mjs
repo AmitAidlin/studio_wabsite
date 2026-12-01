@@ -95,7 +95,8 @@ async function readProducts() {
     if (image && !folder) problems.push(`no folder named "${image}" in shop/`);
     else if (folder) {
       images = await webPhotos(folder);
-      if (!images.length) problems.push(`no photos in shop/${folder}/_web - copy the chosen photos there`);
+      // no photos yet: the product is still published, with a "photo coming soon" placeholder
+      if (!images.length) console.warn(`  row ${n}: "${name}" has no photos in shop/${folder}/_web yet - published with a placeholder`);
     }
     if (problems.length) {
       console.warn(`  row ${n}: SKIPPED (${problems.join(", ")})`);
@@ -109,7 +110,7 @@ async function readProducts() {
       name,
       description: cellText(row.getCell(3).value),
       price,
-      image: images[0],
+      image: images[0] ?? "",
       images,
       oneOfAKind: yes(row.getCell(5).value),
       // column I is set to "yes" only after the owner approved marking it as out of stock

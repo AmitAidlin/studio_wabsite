@@ -36,11 +36,15 @@ const CartDrawer = () => {
           <div className="flex-1 overflow-y-auto divide-y mt-4">
             {lines.map(({ product, qty }) => (
               <div key={product.id} className="flex gap-4 py-4">
-                <img
-                  src={productImageUrl(product.image)}
-                  alt={product.name}
-                  className="w-20 h-20 object-cover rounded-sm bg-gray-100"
-                />
+                {product.image ? (
+                  <img
+                    src={productImageUrl(product.image)}
+                    alt={product.name}
+                    className="w-20 h-20 object-contain rounded-sm bg-[#ece9e4]"
+                  />
+                ) : (
+                  <div className="w-20 h-20 rounded-sm bg-[#ece9e4]" />
+                )}
                 <div className="flex-1">
                   <p className="font-light">{product.name}</p>
                   <p className="text-studio-terracotta">

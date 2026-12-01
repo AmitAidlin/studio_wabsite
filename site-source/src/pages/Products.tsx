@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -39,7 +39,7 @@ const Products = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {shopProducts.map((product) => (
               <Card key={product.id} className="border-none shadow-sm overflow-hidden flex flex-col">
-                <ProductGallery images={product.images} alt={product.name} />
+                <ProductGallery images={product.images} alt={product.name} to={`/products/${product.id}`} />
                 <CardContent className="pt-5 flex-1">
                   {product.outOfStock && (
                     <span className="inline-block text-xs tracking-widest uppercase text-studio-terracotta mb-2 mr-3">Out of stock</span>
@@ -47,7 +47,11 @@ const Products = () => {
                   {product.oneOfAKind && (
                     <span className="inline-block text-xs tracking-widest uppercase text-studio-gray mb-2">One of a kind</span>
                   )}
-                  <h3 className="font-light text-xl">{product.name}</h3>
+                  <h3 className="font-light text-xl">
+                    <Link to={`/products/${product.id}`} className="hover:text-studio-terracotta transition-colors">
+                      {product.name}
+                    </Link>
+                  </h3>
                   <p className="text-studio-terracotta font-medium text-lg mt-1">
                     {CURRENCY}
                     {product.price}
