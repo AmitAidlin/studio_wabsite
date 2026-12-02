@@ -30,7 +30,7 @@ const slug = (s) =>
 const isImage = (f) => /\.(jpe?g|png|webp)$/i.test(f);
 
 // Column A is the name of a product FOLDER inside shop/ (e.g. "black espresso"), case does not matter.
-// The photos published on the site are the ones the owner put in that folder's "_web" subfolder.
+// The photos published on the site are the ones the owner put in that folder's "_site" subfolder.
 function findFolder(ref) {
   if (!ref) return "";
   const w = ref.trim().toLowerCase();
@@ -42,27 +42,29 @@ function findFolder(ref) {
   );
 }
 
-// Returns the photos in <folder>/_web (sorted by name, the first one is the main photo), as paths relative to shop/.
-// Big files are shrunk in place (these are copies of the pictures in <folder>/edited, nothing original is touched).
+// Returns the photos of a product: every picture in <folder>/_site (sorted by name; the first one is the main
+// photo). Her files in _site are NEVER changed. For the website each photo is compressed (same width and height,
+// at most 2400px on the long side, JPEG quality 80, no metadata) into site-source/public/shop-photos/<folder>/,
+// and that smaller copy is what gets published. Returns paths relative to shop-photos/.
+const photosOut = path.join(siteSource, "public", "shop-photos");
 async function webPhotos(folder) {
-  const dir = path.join(shopDir, folder, "_web");
+  const dir = path.join(shopDir, folder, "_site");
   if (!fs.existsSync(dir)) return [];
-  const sorted = () => fs.readdirSync(dir).filter(isImage).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-  for (const f of sorted()) {
-    const full = path.join(dir, f);
+  const sorted = fs.readdirSync(dir).filter(isImage).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const out = path.join(photosOut, folder);
+  for (const f of sorted) {
     // read through a buffer: OneDrive "cloud" files can fail when libvips opens them by path
-    const data = fs.readFileSync(full);
-    const meta = await sharp(data).metadata();
-    if (Math.max(meta.width ?? 0, meta.height ?? 0) > 1500 || fs.statSync(full).size > 700 * 1024) {
-      const small = await sharp(data).rotate().resize({ width: 1500, height: 1500, fit: "inside", withoutEnlargement: true })
-        .jpeg({ quality: 86 }).toBuffer();
-      const target = /\.jpe?g$/i.test(f) ? full : path.join(dir, path.parse(f).name + ".jpg");
-      fs.writeFileSync(target, small);
-      if (target !== full) fs.rmSync(full);
-      console.log(`  shrunk for the web: ${folder}/_web/${f}`);
-    }
+    const data = fs.readFileSync(path.join(dir, f));
+    const small = await sharp(data).rotate()
+      .resize({ width: 2400, height: 2400, fit: "inside", withoutEnlargement: true })
+      .jpeg({ quality: 80, mozjpeg: true })
+      .toBuffer();
+    fs.mkdirSync(out, { recursive: true });
+    fs.writeFileSync(path.join(out, path.parse(f).name + ".jpg"), small);
+    const before = fs.statSync(path.join(dir, f)).size;
+    console.log(`  compressed ${folder}/${f}: ${Math.round(before / 1024)}KB -> ${Math.round(small.length / 1024)}KB`);
   }
-  return sorted().map((f) => `${folder}/_web/${f}`);
+  return sorted.map((f) => `${folder}/${path.parse(f).name}.jpg`);
 }
 async function readProducts() {
   if (!fs.existsSync(xlsxPath)) throw new Error(`Missing ${xlsxPath}`);
@@ -96,7 +98,7 @@ async function readProducts() {
     else if (folder) {
       images = await webPhotos(folder);
       // no photos yet: the product is still published, with a "photo coming soon" placeholder
-      if (!images.length) console.warn(`  row ${n}: "${name}" has no photos in shop/${folder}/_web yet - published with a placeholder`);
+      if (!images.length) console.warn(`  row ${n}: "${name}" has no photos in shop/${folder}/_site yet - published with a placeholder`);
     }
     if (problems.length) {
       console.warn(`  row ${n}: SKIPPED (${problems.join(", ")})`);
@@ -135,6 +137,7 @@ function deploy() {
     }
   }
   fs.rmSync(path.join(repoRoot, "products"), { recursive: true, force: true });
+  fs.rmSync(path.join(repoRoot, "shop-photos"), { recursive: true, force: true });
   fs.rmSync(path.join(repoRoot, "projects"), { recursive: true, force: true });
   fs.cpSync(dist, repoRoot, { recursive: true });
   // no project photos -> don't leave an empty "projects" folder in the repo root
@@ -223,12 +226,11 @@ projectItems.forEach((p) => console.log(`  - [${p.type}] ${p.title} (${p.date})`
 await prepareProjectImages(projectItems);
 fs.writeFileSync(pxData, JSON.stringify(projectItems.map(({ source, ...rest }) => rest), null, 2) + "\n");
 
+fs.rmSync(photosOut, { recursive: true, force: true });
 const products = await readProducts();
 console.log(`\n${products.length} product(s) will be on the site:`);
 products.forEach((p) => console.log(`  - ${p.name}  ₪${p.price}${p.oneOfAKind ? "  (one of a kind)" : ""}`));
 
-// the old single shared _web folder is gone: each product folder has its own _web
-fs.rmSync(path.join(shopDir, "_web"), { recursive: true, force: true });
 fs.writeFileSync(
   dataFile,
   JSON.stringify(products, null, 2) + "\n"

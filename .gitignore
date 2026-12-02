@@ -1,13 +1,11 @@
-﻿node_modules
+node_modules
 dist
 .claude
 
 
-# shop: only the photos the owner put in each product's "_web" folder are uploaded (they are shown on the site).
-# The original photos, videos / HEIC and the "edited" folders stay on this computer only.
+# shop: nothing inside the product folders is uploaded (full-size photos stay on this computer). The site uses the
+# compressed copies that update-shop creates in the repo root (shop-photos/).
 shop/*/*
-!shop/*/_web
-!shop/*/_web/*
 shop/~$*
 
 # private documents - never publish

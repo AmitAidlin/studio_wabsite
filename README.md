@@ -2,7 +2,7 @@
 
 Structure:
 
-- `index.html`, `assets/`, `lovable-uploads/`, `favicon.ico`, `robots.txt`, `.nojekyll` – the built site, served by GitHub Pages from the repo root. `index.html` is the home page.
+- `index.html`, `assets/`, `shop-photos/`, `lovable-uploads/`, `favicon.ico`, `robots.txt`, `.nojekyll` – the built site, served by GitHub Pages from the repo root. `index.html` is the home page.
 - `shop/` – everything for the shop: `products.xlsx`, and one folder per product (see below).
 - `Projects & Exhibitions/` – `projects.xlsx` for the Projects & Exhibitions page.
 - `site-source/` – the source code (Vite + React + Tailwind).
@@ -21,10 +21,10 @@ Products are managed in `shop/products.xlsx`. Column A is the **name of the prod
 Each product folder contains:
 
 - the original photos (stay on this computer, not uploaded),
-- `edited/` – every photo after a light edit (wall cleaned, soft light),
-- `_web/` – **the photos you chose for the site**. Copy them here from `edited/`. The first photo (by file name) is the main one; with several photos the site shows small thumbnails.
+- `edited/` – every photo after a light edit (wall cleaned, soft light), made by Claude,
+- `_site/` – **the photos shown on the site**. Put them here at full size. They stay on your computer; the site publishes automatically compressed copies (same width and height, about 85% smaller) from the `shop-photos/` folder. The first photo by file name is the main one (name your main portrait photo `01...`); with several photos the product page has arrows and thumbnails.
 
-After editing the Excel or the `_web` folders, run `npm run update-shop` inside `site-source` (or ask Claude), then Commit + Push.
+After editing the Excel or the `_site` folders, run `npm run update-shop` inside `site-source` (or ask Claude), then Commit + Push.
 
 ## Update the site
 
