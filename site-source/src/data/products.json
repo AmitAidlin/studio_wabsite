@@ -6,6 +6,7 @@
     "price": 125,
     "image": "",
     "images": [],
+    "ratios": [],
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -20,6 +21,12 @@
       "black espresso/IMG_3852.jpg",
       "black espresso/IMG_3853.jpg",
       "black espresso/IMG_3855.jpg"
+    ],
+    "ratios": [
+      0.7501,
+      0.7501,
+      0.7501,
+      1.3331
     ],
     "oneOfAKind": false,
     "outOfStock": false
@@ -36,6 +43,12 @@
       "concrete espresso/IMG_3819.jpg",
       "concrete espresso/IMG_3848.jpg"
     ],
+    "ratios": [
+      0.7501,
+      1.3331,
+      0.7501,
+      1.3331
+    ],
     "oneOfAKind": false,
     "outOfStock": false
   },
@@ -46,6 +59,7 @@
     "price": 400,
     "image": "",
     "images": [],
+    "ratios": [],
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -56,6 +70,7 @@
     "price": 280,
     "image": "",
     "images": [],
+    "ratios": [],
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -66,6 +81,7 @@
     "price": 210,
     "image": "",
     "images": [],
+    "ratios": [],
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -76,6 +92,7 @@
     "price": 450,
     "image": "",
     "images": [],
+    "ratios": [],
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -86,6 +103,7 @@
     "price": 240,
     "image": "",
     "images": [],
+    "ratios": [],
     "oneOfAKind": false,
     "outOfStock": false
   },
@@ -96,6 +114,7 @@
     "price": 150,
     "image": "",
     "images": [],
+    "ratios": [],
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -106,6 +125,7 @@
     "price": 150,
     "image": "",
     "images": [],
+    "ratios": [],
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -116,6 +136,7 @@
     "price": 210,
     "image": "",
     "images": [],
+    "ratios": [],
     "oneOfAKind": false,
     "outOfStock": false
   },
@@ -126,6 +147,7 @@
     "price": 450,
     "image": "",
     "images": [],
+    "ratios": [],
     "oneOfAKind": true,
     "outOfStock": false
   }

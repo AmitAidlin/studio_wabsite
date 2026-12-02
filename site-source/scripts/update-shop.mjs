@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { smartCrop } from "./smart-crop.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const siteSource = path.resolve(here, "..");
@@ -43,28 +44,34 @@ function findFolder(ref) {
 }
 
 // Returns the photos of a product: every picture in <folder>/_site (sorted by name; the first one is the main
-// photo). Her files in _site are NEVER changed. For the website each photo is compressed (same width and height,
-// at most 2400px on the long side, JPEG quality 80, no metadata) into site-source/public/shop-photos/<folder>/,
-// and that smaller copy is what gets published. Returns paths relative to shop-photos/.
+// photo). Her files in _site are NEVER changed. For the website each photo is cropped to the site formats
+// (portrait 3:4, landscape 4:3) with smartCrop - only a little is trimmed, from empty wall/table rather than from
+// the product - and compressed (at most 2400px on the long side, JPEG quality 80, no metadata) into
+// site-source/public/shop-photos/<folder>/. Returns [{ path (relative to shop-photos/), ratio (width/height) }].
 const photosOut = path.join(siteSource, "public", "shop-photos");
 async function webPhotos(folder) {
   const dir = path.join(shopDir, folder, "_site");
   if (!fs.existsSync(dir)) return [];
   const sorted = fs.readdirSync(dir).filter(isImage).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   const out = path.join(photosOut, folder);
+  const list = [];
   for (const f of sorted) {
     // read through a buffer: OneDrive "cloud" files can fail when libvips opens them by path
     const data = fs.readFileSync(path.join(dir, f));
-    const small = await sharp(data).rotate()
+    const crop = await smartCrop(data);
+    const small = await sharp(crop.buffer)
       .resize({ width: 2400, height: 2400, fit: "inside", withoutEnlargement: true })
       .jpeg({ quality: 80, mozjpeg: true })
       .toBuffer();
+    const meta = await sharp(small).metadata();
     fs.mkdirSync(out, { recursive: true });
     fs.writeFileSync(path.join(out, path.parse(f).name + ".jpg"), small);
     const before = fs.statSync(path.join(dir, f)).size;
-    console.log(`  compressed ${folder}/${f}: ${Math.round(before / 1024)}KB -> ${Math.round(small.length / 1024)}KB`);
+    console.log(`  ${folder}/${f}: ${crop.cropped ? "cropped" : "as is"} ${meta.width}x${meta.height}, ${Math.round(before / 1024)}KB -> ${Math.round(small.length / 1024)}KB`);
+    if (crop.lost > 0.12) console.warn(`  note: ${folder}/${f} - the crop had to cut about ${Math.round(crop.lost * 100)}% of the picture's content; check it on the site`);
+    list.push({ path: `${folder}/${path.parse(f).name}.jpg`, ratio: Math.round((meta.width / meta.height) * 10000) / 10000 });
   }
-  return sorted.map((f) => `${folder}/${path.parse(f).name}.jpg`);
+  return list;
 }
 async function readProducts() {
   if (!fs.existsSync(xlsxPath)) throw new Error(`Missing ${xlsxPath}`);
@@ -93,10 +100,12 @@ async function readProducts() {
     if (!image) problems.push("missing product folder name (column A)");
     if (!(price > 0)) problems.push("missing/invalid price");
     const folder = findFolder(image);
-    let images = [];
+    let images = [], ratios = [];
     if (image && !folder) problems.push(`no folder named "${image}" in shop/`);
     else if (folder) {
-      images = await webPhotos(folder);
+      const photos = await webPhotos(folder);
+      images = photos.map((p) => p.path);
+      ratios = photos.map((p) => p.ratio);
       // no photos yet: the product is still published, with a "photo coming soon" placeholder
       if (!images.length) console.warn(`  row ${n}: "${name}" has no photos in shop/${folder}/_site yet - published with a placeholder`);
     }
@@ -114,6 +123,7 @@ async function readProducts() {
       price,
       image: images[0] ?? "",
       images,
+      ratios,
       oneOfAKind: yes(row.getCell(5).value),
       // column I is set to "yes" only after the owner approved marking it as out of stock
       outOfStock: yes(row.getCell(9).value),

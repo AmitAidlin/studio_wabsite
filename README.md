@@ -22,7 +22,7 @@ Each product folder contains:
 
 - the original photos (stay on this computer, not uploaded),
 - `edited/` – every photo after a light edit (wall cleaned, soft light), made by Claude,
-- `_site/` – **the photos shown on the site**. Put them here at full size. They stay on your computer; the site publishes automatically compressed copies (same width and height, about 85% smaller) from the `shop-photos/` folder. The first photo by file name is the main one (name your main portrait photo `01...`); with several photos the product page has arrows and thumbnails.
+- `_site/` – **the photos shown on the site**. Put them here at full size. They stay on your computer; the site publishes automatically cropped and compressed copies from the `shop-photos/` folder: portrait photos become 3:4 and landscape photos 4:3 (only a little is trimmed, from empty wall or table, not from the product), and files are about 85% smaller. The first photo by file name is the main one (name your main portrait photo `01...`); with several photos the product page has arrows and thumbnails.
 
 After editing the Excel or the `_site` folders, run `npm run update-shop` inside `site-source` (or ask Claude), then Commit + Push.
 
