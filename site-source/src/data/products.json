@@ -4,9 +4,14 @@
     "name": "Pair of Espresso Cups – Teal Green",
     "description": "A pair of 3D-printed ceramic espresso cups in a bluish-green clay, with a twisted rope texture and a dark glaze inside. One of a kind.",
     "price": 125,
-    "image": "",
-    "images": [],
-    "ratios": [],
+    "image": "teal espresso/espresso cup blue.jpg",
+    "images": [
+      "teal espresso/espresso cup blue.jpg"
+    ],
+    "ratios": [
+      0.75
+    ],
+    "card": "",
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -28,6 +33,7 @@
       0.7501,
       1.3331
     ],
+    "card": "",
     "oneOfAKind": false,
     "outOfStock": false
   },
@@ -49,6 +55,7 @@
       0.7501,
       1.3331
     ],
+    "card": "",
     "oneOfAKind": false,
     "outOfStock": false
   },
@@ -57,9 +64,18 @@
     "name": "Chain Bowl – Cream",
     "description": "A 3D-printed ceramic bowl in light cream clay, with a woven rope texture and a band of interlocking ceramic chain links and rings around the middle.",
     "price": 400,
-    "image": "",
-    "images": [],
-    "ratios": [],
+    "image": "cream chain bowl/01.jpg",
+    "images": [
+      "cream chain bowl/01.jpg",
+      "cream chain bowl/IMG_3822.jpg",
+      "cream chain bowl/IMG_3823.jpg"
+    ],
+    "ratios": [
+      1.3331,
+      1.3331,
+      1.3331
+    ],
+    "card": "cream chain bowl/01-card.jpg",
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -68,9 +84,24 @@
     "name": "Set of Four Engraved Cups – Grey",
     "description": "A set of four stoneware cups in grey clay, each with a hand-engraved plant motif and a white glazed rim.",
     "price": 280,
-    "image": "",
-    "images": [],
-    "ratios": [],
+    "image": "crops pottery cups/01.jpg",
+    "images": [
+      "crops pottery cups/01.jpg",
+      "crops pottery cups/IMG_2689.jpg",
+      "crops pottery cups/IMG_3809.jpg",
+      "crops pottery cups/IMG_3810.jpg",
+      "crops pottery cups/IMG_3811.jpg",
+      "crops pottery cups/IMG_3812.jpg"
+    ],
+    "ratios": [
+      0.7501,
+      1.3331,
+      0.7501,
+      0.7501,
+      0.7501,
+      0.7501
+    ],
+    "card": "",
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -79,9 +110,14 @@
     "name": "Loop Vase – Cream",
     "description": "A 3D-printed ceramic vase in cream clay, built from layered rows of looped ceramic chain that create a lace-like surface.",
     "price": 210,
-    "image": "",
-    "images": [],
-    "ratios": [],
+    "image": "loop vase/IMG_3834.jpg",
+    "images": [
+      "loop vase/IMG_3834.jpg"
+    ],
+    "ratios": [
+      0.7501
+    ],
+    "card": "",
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -90,9 +126,14 @@
     "name": "Chain Vase – Terracotta",
     "description": "A tapered 3D-printed vase in terracotta clay with a twisted rope texture and a band of ceramic chain links and rings at the base.",
     "price": 450,
-    "image": "",
-    "images": [],
-    "ratios": [],
+    "image": "terracotta chain vase/IMG_3820.jpg",
+    "images": [
+      "terracotta chain vase/IMG_3820.jpg"
+    ],
+    "ratios": [
+      0.7501
+    ],
+    "card": "",
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -101,9 +142,16 @@
     "name": "Hanging Espresso Cup Set – Terracotta",
     "description": "A hanging set of 3D-printed terracotta espresso cups with a twisted rope texture and a glossy glazed inside, held in a woven bamboo carrier.",
     "price": 240,
-    "image": "",
-    "images": [],
-    "ratios": [],
+    "image": "terracotta espresso/01.jpg",
+    "images": [
+      "terracotta espresso/01.jpg",
+      "terracotta espresso/IMG_3858.jpg"
+    ],
+    "ratios": [
+      0.7501,
+      0.7501
+    ],
+    "card": "",
     "oneOfAKind": false,
     "outOfStock": false
   },
@@ -112,9 +160,14 @@
     "name": "Knot Sculpture – Terracotta",
     "description": "A 3D-printed terracotta sculpture formed from one continuous looping band that folds into an open knot.",
     "price": 150,
-    "image": "",
-    "images": [],
-    "ratios": [],
+    "image": "terracotta knot sculpture/IMG_3835.jpg",
+    "images": [
+      "terracotta knot sculpture/IMG_3835.jpg"
+    ],
+    "ratios": [
+      1.3331
+    ],
+    "card": "terracotta knot sculpture/IMG_3835-card.jpg",
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -123,9 +176,14 @@
     "name": "Nested Rings Sculpture – Terracotta",
     "description": "A 3D-printed terracotta sculpture of nested, softly folded rings that stand on their own.",
     "price": 150,
-    "image": "",
-    "images": [],
-    "ratios": [],
+    "image": "terracotta rings sculpture/IMG_3839.jpg",
+    "images": [
+      "terracotta rings sculpture/IMG_3839.jpg"
+    ],
+    "ratios": [
+      1.3331
+    ],
+    "card": "terracotta rings sculpture/IMG_3839-card.jpg",
     "oneOfAKind": true,
     "outOfStock": false
   },
@@ -134,9 +192,20 @@
     "name": "Trio of Vases – Terracotta, Cream and Black",
     "description": "Three 3D-printed ceramic vases in terracotta, cream and black clay, with visible printed layer lines. sale with dried flowers .",
     "price": 210,
-    "image": "",
-    "images": [],
-    "ratios": [],
+    "image": "trio vases/01.jpg",
+    "images": [
+      "trio vases/01.jpg",
+      "trio vases/IMG_3843.jpg",
+      "trio vases/IMG_3844.jpg",
+      "trio vases/IMG_3845.jpg"
+    ],
+    "ratios": [
+      0.7501,
+      0.7501,
+      0.7501,
+      0.7501
+    ],
+    "card": "",
     "oneOfAKind": false,
     "outOfStock": false
   },
@@ -145,9 +214,18 @@
     "name": "Woven Cylinder Vases – Cream",
     "description": "A pair of 3D-printed cream ceramic cylinders whose upper half is printed as a woven, wave-like lattice above a smooth base. Sale as a pair or sapatated",
     "price": 450,
-    "image": "",
-    "images": [],
-    "ratios": [],
+    "image": "woven cylinder vases/01.jpg",
+    "images": [
+      "woven cylinder vases/01.jpg",
+      "woven cylinder vases/IMG_3827.jpg",
+      "woven cylinder vases/IMG_3829.jpg"
+    ],
+    "ratios": [
+      0.7501,
+      0.7501,
+      0.7501
+    ],
+    "card": "",
     "oneOfAKind": true,
     "outOfStock": false
   }

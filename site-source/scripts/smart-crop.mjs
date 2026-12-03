@@ -10,10 +10,12 @@ export const PORTRAIT = 3 / 4;
 export const LANDSCAPE = 4 / 3;
 
 // returns { buffer (cropped, rotated upright), width, height, cropped: bool, lost: 0..1 (share of content cut) }
-export async function smartCrop(input) {
+// forceTarget (optional): crop to this width/height ratio whatever the photo's orientation, e.g. PORTRAIT to make a
+// close-up portrait crop out of a landscape photo.
+export async function smartCrop(input, forceTarget) {
   const upright = await sharp(input).rotate().toBuffer();
   const { width: W, height: H } = await sharp(upright).metadata();
-  const target = H >= W ? PORTRAIT : LANDSCAPE; // wanted width / height
+  const target = forceTarget ?? (H >= W ? PORTRAIT : LANDSCAPE); // wanted width / height
   const ratio = W / H;
   if (Math.abs(ratio - target) / target < 0.01) return { buffer: upright, width: W, height: H, cropped: false, lost: 0 };
 

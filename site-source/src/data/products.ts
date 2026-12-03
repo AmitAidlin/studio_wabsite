@@ -9,6 +9,7 @@ export type ShopProduct = {
   price: number; // in ILS
   image: string; // main photo: path inside shop-photos/, e.g. "black espresso/01.jpg" ("" if none yet)
   images: string[]; // all photos of the product (the first one is `image`)
+  card?: string; // close-up portrait crop of a landscape main photo - used on the product card only
   ratios: number[]; // width / height of each photo: 0.75 (portrait 3:4) or 1.3333 (landscape 4:3)
   oneOfAKind?: boolean; // only one piece exists - can't be ordered more than once
   outOfStock?: boolean; // temporarily out of stock - can't be added to the cart

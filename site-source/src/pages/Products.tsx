@@ -39,7 +39,7 @@ const Products = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {shopProducts.map((product) => (
               <Card key={product.id} className="border-none shadow-sm overflow-hidden flex flex-col">
-                <ProductGallery images={product.images} alt={product.name} to={`/products/${product.id}`} />
+                <ProductGallery images={product.images} card={product.card} alt={product.name} to={`/products/${product.id}`} />
                 <CardContent className="pt-5 flex-1">
                   {product.outOfStock && (
                     <span className="inline-block text-xs tracking-widest uppercase text-studio-terracotta mb-2 mr-3">Out of stock</span>

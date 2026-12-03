@@ -36,9 +36,9 @@ const CartDrawer = () => {
           <div className="flex-1 overflow-y-auto divide-y mt-4">
             {lines.map(({ product, qty }) => (
               <div key={product.id} className="flex gap-4 py-4">
-                {product.image ? (
+                {product.card || product.image ? (
                   <img
-                    src={productImageUrl(product.image)}
+                    src={productImageUrl(product.card || product.image)}
                     alt={product.name}
                     className="w-20 h-20 object-contain rounded-sm bg-[#ece9e4]"
                   />

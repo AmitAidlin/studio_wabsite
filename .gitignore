@@ -7,6 +7,7 @@ dist
 # compressed copies that update-shop creates in the repo root (shop-photos/).
 shop/*/*
 shop/~$*
+shop/*.psd
 
 # private documents - never publish
 Projects & Exhibitions/*.pdf
